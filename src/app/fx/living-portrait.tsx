@@ -186,21 +186,6 @@ export function LivingPortrait({ stateRef }: { stateRef: React.RefObject<LivingP
       ctx.fillRect(ex - r1, ey - r1, r1 * 2, r1 * 2);
     }
 
-    // === ANAMORPHIC FLARE: horizontal streak at peak surges ===
-    function drawFlare(ex: number, ey: number, intensity: number) {
-      if (intensity < 0.5) return;
-      const sw = w * 0.25 * intensity, sh = 1.5 + intensity * 2.5;
-      const a = (intensity - 0.5) * 0.1;
-      const g = ctx.createLinearGradient(ex - sw, ey, ex + sw, ey);
-      g.addColorStop(0, "rgba(140, 100, 255, 0)");
-      g.addColorStop(0.35, `rgba(170, 140, 255, ${a.toFixed(3)})`);
-      g.addColorStop(0.5, `rgba(210, 190, 255, ${(a * 1.3).toFixed(3)})`);
-      g.addColorStop(0.65, `rgba(170, 140, 255, ${a.toFixed(3)})`);
-      g.addColorStop(1, "rgba(140, 100, 255, 0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(ex - sw, ey - sh / 2, sw * 2, sh);
-    }
-
     // === ORBITAL SPARK ===
     function drawSpark(s: Spark, cx: number, cy: number, prox: number) {
       const wobble = Math.sin(s.wobblePhase + elapsed * 2.5) * s.rWobble;

@@ -49,9 +49,16 @@ upload the profile image and project images from the admin interface.
 
 1. Push the repository to GitHub.
 2. Import it in Vercel as a Next.js project.
-3. Add the three environment variables above to Production, Preview, and Development.
+3. Add the environment variables above (and optionally `NEXT_PUBLIC_SITE_URL=https://sarthakbhandari.com`) to Production, Preview, and Development.
 4. Deploy.
 5. Open `/admin/login` on the deployed domain and sign in with the Supabase user.
+
+## Custom domain (`sarthakbhandari.com` + Cloudflare DNS + Vercel)
+
+1. Register `sarthakbhandari.com` on **Cloudflare Registrar** (or connect it to Cloudflare DNS).
+2. In **Vercel → Project Settings → Domains**, add `sarthakbhandari.com` and `www.sarthakbhandari.com` (redirecting `www` to the apex domain).
+3. In **Cloudflare → DNS → Records**, add the DNS records Vercel provides (typically an `A` record for `@` and a `CNAME` for `www`) with Proxy set to **DNS only (grey cloud)** while Vercel issues TLS, or **Full (Strict)** SSL if proxied.
+4. In **Supabase → Authentication → URL Configuration**, set **Site URL** to `https://sarthakbhandari.com` and add `https://www.sarthakbhandari.com` to **Redirect URLs**.
 
 ## Data migration
 

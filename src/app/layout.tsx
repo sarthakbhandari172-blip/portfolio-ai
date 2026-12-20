@@ -2,11 +2,31 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { InterfaceCursor } from "@/app/interface-cursor";
 import { BootPreloader } from "@/app/fx/boot-preloader";
+import { SITE_URL } from "@/lib/site";
+
+const SITE_TITLE = "Sarthak Bhandari | Software · Hardware · Interfaces";
+const SITE_DESCRIPTION =
+  "Portfolio of Sarthak Bhandari, a technology enthusiast in Nepal exploring software, hardware and interfaces.";
 
 export const metadata: Metadata = {
-  title: "Sarthak Bhandari | Software · Hardware · Interfaces",
-  description:
-    "Portfolio of Sarthak Bhandari, a technology enthusiast in Nepal exploring software, hardware and interfaces.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Sarthak Bhandari",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

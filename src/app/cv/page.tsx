@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { SITE_HOST, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "CV — Sarthak Bhandari",
   description: "Curriculum vitae of Sarthak Bhandari, graphic & digital designer in Kathmandu.",
+  alternates: {
+    canonical: "/cv",
+  },
 };
 
 const css = `
@@ -49,7 +54,7 @@ export default function CvPage() {
             <li>Kathmandu, Nepal · remote-ready (UK-hours overlap)</li>
             <li><a href="mailto:sarthakbhandari172@gmail.com">sarthakbhandari172@gmail.com</a></li>
             <li>+977 9769291674</li>
-            <li><a href="https://portfolio-ai-eta-kohl.vercel.app/">portfolio-ai-eta-kohl.vercel.app</a></li>
+            <li><a href={`${SITE_URL}/`}>{SITE_HOST}</a></li>
             <li><a href="https://github.com/sarthakbhandari172-blip">github.com/sarthakbhandari172-blip</a></li>
           </ul>
         </header>
@@ -91,7 +96,7 @@ export default function CvPage() {
               </div>
               <div className="cv-entry">
                 <div className="top"><h3>Additional projects</h3></div>
-                <p>Arc &amp; Oak (e-commerce UI) · Nepse Pulse (dashboard UI) · Gham Café (identity) · Himali Chiya (packaging) · PAILA (editorial) · Patan Sessions (gig poster) · Stride (ad set) · Trail Nepal &amp; Torque Theory (YouTube thumbnail systems) · Logofolio Vol. 01 · 1400M (apparel) · Lekh App (mobile UI) · Interface Experiments (UI studies) — all on the <a href="/#work">work grid</a>.</p>
+                <p>Arc &amp; Oak (e-commerce UI) · Nepse Pulse (dashboard UI) · Gham Café (identity) · Himali Chiya (packaging) · PAILA (editorial) · Patan Sessions (gig poster) · Stride (ad set) · Trail Nepal &amp; Torque Theory (YouTube thumbnail systems) · Logofolio Vol. 01 · 1400M (apparel) · Lekh App (mobile UI) · Interface Experiments (UI studies) — all on the <Link href="/#work">work grid</Link>.</p>
               </div>
             </section>
 
